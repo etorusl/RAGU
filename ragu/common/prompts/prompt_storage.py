@@ -35,6 +35,7 @@ from ragu.common.prompts.default_templates import (
     DEFAULT_RAGU_LM_RELATION_DESCRIPTION_PROMPT,
     DEFAULT_QUERY_DECOMPOSITION_PROMPT,
     DEFAULT_QUERY_REWRITE_PROMPT,
+    DEFAULT_QUERY_PLAN_SYNTHESIS_PROMPT,
     DEFAULT_RAGU_LM_SYSTEM_PROMPT,
     DEFAULT_OBJECT_DESCRIPTION_PROMPT,
 )
@@ -295,5 +296,13 @@ DEFAULT_PROMPT_TEMPLATES: dict[str, RAGUInstruction] = {
         ),
         pydantic_model=str,
         description="Prompt for describing tables, formulas, code blocks and images extracted by the Markdown chunker.",
+    ),
+
+    "query_plan_synthesis": RAGUInstruction(
+        messages=ChatMessages.from_messages(
+            [UserMessage(content=DEFAULT_QUERY_PLAN_SYNTHESIS_PROMPT)]
+        ),
+        pydantic_model=str,
+        description="Prompt for answering the original question from all completed subqueries.",
     ),
 }
